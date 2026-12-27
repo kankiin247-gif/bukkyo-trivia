@@ -22,13 +22,18 @@
         --indigo-deep: #22304f;
         --shu: #bc3a24;
         --shu-soft: #fbeae6;
-        --gold: #a67c14;
+        --gold: #8a660f;
         --gold-soft: #faf1da;
         --ok: #1e7a46;
         --ok-soft: #e3f2e8;
         --ng: #b3261e;
         --ng-soft: #fae7e5;
         --radius: 14px;
+        --shadow-card:
+          0 0 0 1px oklch(0 0 0 / 0.06),
+          0 1px 2px -1px oklch(0 0 0 / 0.06),
+          0 4px 12px 0 oklch(0 0 0 / 0.05);
+        --image-outline: oklch(0 0 0 / 0.1);
         --serif: "Hiragino Mincho ProN", "Hiragino Mincho Pro", "YuMincho", "Yu Mincho", "Noto Serif JP", serif;
         --sans: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif;
       }
@@ -38,8 +43,10 @@
           --surface: #1d2130;
           --surface-2: #262b3d;
           --ink: #eceef5;
-          --ink-soft: #a9b0c4;
+          --ink-soft: #b6bdd1;
           --line: #39405a;
+          --shadow-card: 0 0 0 1px oklch(1 0 0 / 0.09);
+          --image-outline: oklch(1 0 0 / 0.1);
           --indigo: #8fa3dd;
           --indigo-deep: #aebdf0;
           --shu: #e88a76;
@@ -59,36 +66,40 @@
         background: var(--bg);
         color: var(--ink);
         font-family: var(--sans);
-        line-height: 1.75;
+        line-height: 1.8;
+        -webkit-font-smoothing: antialiased;
       }
-      .wrap { max-width: 720px; margin: 0 auto; padding: 20px 16px 48px; }
+      .wrap { max-width: 680px; margin: 0 auto; padding: 24px 16px 56px; }
       html.embed .wrap { padding-top: 12px; }
 
-      .hero { margin: 0 0 18px; }
+      .hero { margin: 0 0 20px; }
       .hero img {
         display: block; width: 100%; height: auto;
         border-radius: var(--radius);
+        outline: 1px solid var(--image-outline);
+        outline-offset: -1px;
       }
       h1 {
         font-family: var(--serif);
-        font-size: clamp(1.9rem, 6vw, 2.6rem);
-        line-height: 1.3;
-        margin: 0 0 6px;
+        font-size: clamp(1.9rem, 6vw, 2.5rem);
+        line-height: 1.35;
+        margin: 0 0 10px;
         color: var(--indigo-deep);
         letter-spacing: .04em;
       }
-      .lead { margin: 0 0 4px; color: var(--ink-soft); font-size: .98rem; }
+      .lead { margin: 0 0 8px; color: var(--ink-soft); font-size: 1rem; line-height: 1.8; }
       .lead strong { color: var(--ink); }
 
       .card {
         background: var(--surface);
-        border: 1px solid var(--line);
+        border: 1px solid transparent;
+        box-shadow: var(--shadow-card);
         border-radius: var(--radius);
-        padding: 22px 20px;
-        margin-top: 16px;
+        padding: 24px 20px;
+        margin-top: 20px;
       }
 
-      .start-rules { margin: 0 0 18px; padding: 0; list-style: none; }
+      .start-rules { margin: 0 0 20px; padding: 0; list-style: none; }
       .start-rules li {
         padding: 8px 0 8px 30px; position: relative;
         border-bottom: 1px dashed var(--line);
@@ -108,9 +119,17 @@
         border-radius: 999px; min-height: 52px;
         padding: 12px 28px; font-size: 1.02rem;
         transition: transform .08s ease, opacity .15s ease;
+        -webkit-tap-highlight-color: transparent;
       }
       .btn:active { transform: scale(.98); }
-      .btn-primary { background: var(--shu); color: #fff; width: 100%; }
+      .btn-primary {
+        background: var(--shu); color: #fff; width: 100%;
+        box-shadow: 0 2px 6px -1px oklch(0 0 0 / 0.18), 0 6px 16px -6px oklch(0 0 0 / 0.22);
+      }
+      @media (hover: hover) {
+        .btn-primary:hover { opacity: .92; }
+        .btn-ghost:hover { background: var(--surface-2); }
+      }
       @media (prefers-color-scheme: dark) { .btn-primary { color: #1c1210; } }
       .btn-ghost {
         background: transparent; color: var(--indigo);
@@ -143,8 +162,11 @@
         border: 1.5px solid var(--line); border-radius: 12px;
         padding: 14px 16px; font-size: 1rem; font-family: var(--sans);
         min-height: 54px; line-height: 1.5; width: 100%;
+        -webkit-tap-highlight-color: transparent;
       }
-      .choice:not(:disabled):hover { border-color: var(--indigo); }
+      @media (hover: hover) {
+        .choice:not(:disabled):hover { border-color: var(--indigo); background: var(--surface); }
+      }
       .choice:disabled { cursor: default; opacity: 1; }
       .choice .mark { font-weight: 700; margin-right: .5em; color: var(--ink-soft); }
       .choice.is-correct { background: var(--ok-soft); border-color: var(--ok); }
@@ -155,8 +177,13 @@
 
       .explain {
         margin-top: 16px; border-radius: 12px; padding: 14px 16px;
-        background: var(--surface-2); border: 1px solid var(--line);
+        background: var(--surface-2);
+        border: 1px solid transparent;
+        box-shadow: 0 0 0 1px oklch(0 0 0 / 0.05), 0 1px 2px -1px oklch(0 0 0 / 0.05);
         display: none;
+      }
+      @media (prefers-color-scheme: dark) {
+        .explain { box-shadow: 0 0 0 1px oklch(1 0 0 / 0.07); }
       }
       .explain.show { display: block; }
       .explain .verdict { font-weight: 700; font-size: 1.05rem; margin: 0 0 4px; }
@@ -168,16 +195,16 @@
 
       /* Result */
       .result-head { text-align: center; }
-      .result-score { font-family: var(--serif); font-size: 1.1rem; color: var(--ink-soft); margin: 0; }
+      .result-score { font-family: var(--serif); font-size: 1.05rem; color: var(--ink-soft); margin: 0; }
       .result-score b { font-size: 3rem; color: var(--ink); line-height: 1.1; }
       .rank {
-        font-family: var(--serif); font-size: 1.7rem; font-weight: 700;
-        color: var(--shu); margin: 8px 0 4px; letter-spacing: .05em;
+        font-family: var(--serif); font-size: 1.75rem; font-weight: 700;
+        color: var(--shu); margin: 10px 0 6px; letter-spacing: .05em;
       }
-      .rank-msg { margin: 0 0 6px; color: var(--ink-soft); }
-      .review { margin-top: 8px; }
-      .review h3 { font-family: var(--serif); font-size: 1.1rem; margin: 18px 0 8px; }
-      .review-item { padding: 10px 0; border-bottom: 1px dashed var(--line); font-size: .93rem; }
+      .rank-msg { margin: 0; color: var(--ink-soft); }
+      .review { margin-top: 12px; }
+      .review h3 { font-family: var(--serif); font-size: 1.15rem; margin: 24px 0 10px; }
+      .review-item { padding: 12px 0; border-bottom: 1px dashed var(--line); font-size: .93rem; }
       .review-item:last-child { border-bottom: none; }
       .review-item .rq { font-weight: 700; margin: 0 0 2px; }
       .review-item .ra { margin: 0; color: var(--ink-soft); }
@@ -185,14 +212,14 @@
       .review-item .ra .ans { color: var(--ok); font-weight: 700; }
 
       /* Embed guide */
-      .guide h2 { font-family: var(--serif); font-size: 1.35rem; margin: 0 0 8px; color: var(--indigo-deep); }
-      .guide p { margin: 0 0 10px; font-size: .96rem; }
-      .guide ol { margin: 0 0 14px; padding-left: 1.4em; font-size: .96rem; }
-      .guide ol li { margin-bottom: 4px; }
+      .guide h2 { font-family: var(--serif); font-size: 1.4rem; line-height: 1.45; margin: 0 0 12px; color: var(--indigo-deep); }
+      .guide p { margin: 0 0 12px; font-size: .97rem; }
+      .guide ol { margin: 0 0 16px; padding-left: 1.4em; font-size: .97rem; }
+      .guide ol li { margin-bottom: 6px; }
       .codebox { position: relative; }
       .codebox pre {
         background: var(--indigo-deep); color: #eef1ff;
-        border-radius: 12px; padding: 16px; overflow-x: auto;
+        border-radius: 10px; padding: 16px; overflow-x: auto;
         font-size: .8rem; line-height: 1.6; margin: 0;
         white-space: pre-wrap; word-break: break-all;
       }
@@ -221,7 +248,7 @@
       }
       @media (prefers-reduced-motion: reduce) { .celebration { display: none; } }
 
-      footer { margin-top: 26px; text-align: center; font-size: .9rem; color: var(--ink-soft); }
+      footer { margin-top: 32px; text-align: center; font-size: .9rem; color: var(--ink-soft); }
       footer a { color: var(--indigo); padding: 10px 6px; display: inline-block; }
       .hidden { display: none !important; }
     </style>
@@ -233,14 +260,14 @@
       </figure>
 
       <h1>仏教トリビア</h1>
-      <p class="lead">お寺や仏教にまつわる、ちょっとした雑学クイズです。全100問の中から<strong>10問</strong>を出題します。答えるたびに、短い解説がつきます。</p>
+      <p class="lead">お寺や仏教にまつわる雑学クイズです。全100問の中から<strong>10問</strong>を出題し、答えるたびに短い解説がつきます。</p>
 
       <!-- Start -->
       <section id="screen-start" class="card">
         <ul class="start-rules">
-          <li>問題は4つの選択肢から1つを選ぶ四択です</li>
+          <li>4つの選択肢から1つを選ぶ四択です</li>
           <li>空海・真言宗の問題と、歓喜院にまつわる問題も出ます</li>
-          <li>得点に応じて、最後に「称号」が授かります</li>
+          <li>得点に応じて最後に「称号」が授かります</li>
         </ul>
         <button class="btn btn-primary" id="btn-start" type="button">クイズをはじめる</button>
       </section>
@@ -276,27 +303,27 @@
           <div id="r-review"></div>
         </div>
         <div style="margin-top:20px; display:grid; gap:10px;">
-          <button class="btn btn-primary" id="btn-retry" type="button">もう一度挑戦する（問題が変わります）</button>
+          <button class="btn btn-primary" id="btn-retry" type="button">もう一度挑戦する（出題される問題が変わります）</button>
         </div>
       </section>
 
       <!-- Embed guide -->
       <section class="card guide" id="embed-guide">
-        <h2>歓喜院のホームページにはめ込めますか？</h2>
-        <p>方法は2つあります。歓喜院のサイト（kanki-in.com）は Goope で作られていて、トップページには今も動画やバナーが貼られています。</p>
-        <p><strong>確実なのは「バナー＋リンク」方式です。</strong>トップページにバナー画像（またはボタン）を置き、このクイズの公開URLへリンクするだけなので、今まで通りのやり方で掲載できます。</p>
-        <p><strong>もう一つは iframe（インラインフレーム）方式</strong>で、トップページの中でそのままクイズが遊べるようになります。Goope の管理画面で HTML を貼れるエリアに下のコードを入れます。ただし、Goope のプランやエリアによっては iframe が表示できない場合があるので、<strong>公開後に実際に表示されるか確認が必要です</strong>。表示できなければ、バナー＋リンク方式に切り替えてください。</p>
+        <h2>歓喜院のホームページへの掲載方法</h2>
+        <p>掲載方法は2つあります。歓喜院のサイト（kanki-in.com）は Goope で作られており、トップページには動画やバナーが貼られています。</p>
+        <p><strong>確実なのは「バナー＋リンク」方式です。</strong>トップページにバナー画像（またはボタン）を置いてこのクイズの公開URLへリンクするだけなので、これまでのやり方で掲載できます。</p>
+        <p><strong>もう一つは iframe（インラインフレーム）方式</strong>で、トップページの中でそのままクイズが遊べます。Goope の管理画面で HTML を貼れるエリアに下のコードを入れます。ただし、Goope のプランやエリアによっては iframe が表示できない場合があるため、<strong>公開後に実際に表示されるか確認が必要です</strong>。表示できなければバナー＋リンク方式に切り替えてください。</p>
         <ol>
-          <li>このページを公開し、公開URLを用意します</li>
+          <li>このページを公開して、公開URLを用意します</li>
           <li>（iframe方式の場合）Goope の管理画面で、トップページの HTML が貼れるエリアを開きます</li>
-          <li>下のコードを貼り付けます。<code>公開URL</code> の部分を、手順1のURLに置き換えてください</li>
+          <li>下のコードを貼り付け、<code>公開URL</code> の部分を手順1のURLに置き換えてください</li>
         </ol>
         <div class="codebox">
           <pre id="embed-code">&lt;iframe src="公開URL?embed=1" width="100%" height="780" style="border:0; border-radius:12px; max-width:720px;" loading="lazy" title="仏教トリビア"&gt;&lt;/iframe&gt;</pre>
         </div>
         <button class="btn copy-btn" id="btn-copy" type="button">埋め込みコードをコピーする</button>
         <p class="copy-note" id="copy-note"></p>
-        <p class="note-small">URLの末尾の <code>?embed=1</code> は、埋め込み専用のすっきりした表示（この案内文を隠す）に切り替える目印です。スマホでもそのまま遊べます。高さは 780 を目安に、実際の表示に合わせて調整してください。</p>
+        <p class="note-small">URLの末尾の <code>?embed=1</code> は、この案内文を隠した埋め込み専用の表示に切り替える目印です。スマホでもそのまま遊べます。高さは 780 を目安に、実際の表示に合わせて調整してください。</p>
       </section>
 
       <footer>
@@ -1235,7 +1262,7 @@
       document.getElementById("btn-copy").addEventListener("click", function () {
         var code = document.getElementById("embed-code").textContent;
         var note = document.getElementById("copy-note");
-        function done() { note.textContent = "コピーしました。Goopeの管理画面に貼り付けて、公開URLの部分を置き換えてください。"; }
+        function done() { note.textContent = "コピーしました。Goopeの管理画面に貼り付け、公開URLの部分を置き換えてください。"; }
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(code).then(done, function () { fallback(); });
         } else { fallback(); }
